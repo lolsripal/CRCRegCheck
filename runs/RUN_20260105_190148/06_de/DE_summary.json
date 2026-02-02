@@ -1,0 +1,26 @@
+{
+  "C1": {
+    "n_genes": 22879,
+    "n_significant_q05": 8031
+  },
+  "C2": {
+    "n_genes": 22879,
+    "n_significant_q05": 10395
+  },
+  "C3": {
+    "n_genes": 22879,
+    "n_significant_q05": 7737
+  },
+  "C4": {
+    "n_genes": 22879,
+    "n_significant_q05": 11671
+  },
+  "C5": {
+    "n_genes": 22879,
+    "n_significant_q05": 9282
+  },
+  "C6": {
+    "n_genes": 22879,
+    "n_significant_q05": 7153
+  }
+}

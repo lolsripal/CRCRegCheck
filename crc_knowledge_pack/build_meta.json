@@ -1,0 +1,11 @@
+{
+  "source_run_dir": "runs\\RUN_20260105_190148",
+  "n_genes": 1350,
+  "n_promoters": 1250,
+  "n_promoter_fastas_written": 1250,
+  "files": {
+    "crc_gene_catalog.tsv": "crc_knowledge_pack\\crc_gene_catalog.tsv",
+    "promoter_index.tsv": "crc_knowledge_pack\\promoter_index.tsv",
+    "promoter_fastas_dir": "crc_knowledge_pack\\promoter_fastas"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "n_probes_input": 54675,
+  "n_probes_mapped": 45782,
+  "n_genes_output": 22879,
+  "collapse_method": "max_variance_probe"
+}

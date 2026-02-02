@@ -1,0 +1,13 @@
+{
+  "gse": "GSE39582",
+  "platform": "GPL570",
+  "outdir": "runs",
+  "n_up": 200,
+  "n_down": 200,
+  "promoter_window": 1024,
+  "evo2_base_url": "https://health.api.nvidia.com/v1/biology/arc/evo2-40b",
+  "api_key_env": "NVIDIA_API_KEY",
+  "resume": false,
+  "force": false,
+  "steps": null
+}

@@ -1,0 +1,24 @@
+{
+  "run": "RUN_20260105_190148",
+  "samples_retained": 585,
+  "subtype_counts": {
+    "C5": 150,
+    "C1": 118,
+    "C2": 105,
+    "C3": 75,
+    "C6": 60,
+    "C4": 58,
+    "N_A": 19
+  },
+  "de_gene_counts_q05": {
+    "C1.tsv": 8031,
+    "C2.tsv": 10395,
+    "C3.tsv": 7737,
+    "C4.tsv": 11671,
+    "C5.tsv": 9282,
+    "C6.tsv": 7153
+  },
+  "promoters_fetched": 1250,
+  "evo2_scored": 1248,
+  "evo2_success_rate_percent": 99.84
+}

@@ -1,0 +1,37 @@
+2026-01-05 19:01:48,826 | INFO | Starting pipeline
+2026-01-05 19:01:48,828 | INFO | STEP 0 start
+2026-01-05 19:01:49,152 | INFO | STEP 0 done in 0.32s
+2026-01-05 19:01:49,152 | INFO | STEP 1 start
+2026-01-05 19:02:30,890 | INFO | STEP 1 done in 41.74s
+2026-01-05 19:02:30,890 | INFO | STEP 2 start
+2026-01-05 19:03:03,450 | INFO | Probe matrix shape: (54675, 585)
+2026-01-05 19:03:03,894 | INFO | STEP 2 done in 33.00s
+2026-01-05 19:03:03,894 | INFO | STEP 3 start
+2026-01-05 19:03:32,465 | INFO | Clinical subtype extraction complete
+2026-01-05 19:03:32,753 | INFO | STEP 3 done in 28.86s
+2026-01-05 19:03:32,753 | INFO | STEP 4 start
+2026-01-05 19:03:33,540 | INFO | Mapped probes: 45782
+2026-01-05 19:03:34,776 | INFO | STEP 4 done in 2.02s
+2026-01-05 19:03:34,776 | INFO | STEP 5 start
+2026-01-05 19:03:35,219 | INFO | C1: DE completed
+2026-01-05 19:03:35,583 | INFO | C2: DE completed
+2026-01-05 19:03:35,948 | INFO | C3: DE completed
+2026-01-05 19:03:36,282 | INFO | C4: DE completed
+2026-01-05 19:03:36,644 | INFO | C5: DE completed
+2026-01-05 19:03:37,025 | INFO | C6: DE completed
+2026-01-05 19:03:37,041 | INFO | STEP 5 done in 2.26s
+2026-01-05 19:03:37,041 | INFO | STEP 6 start
+2026-01-05 19:03:37,216 | INFO | STEP 6 done in 0.17s
+2026-01-05 19:03:37,216 | INFO | STEP 7 start
+2026-01-05 19:34:32,056 | INFO | Promoters fetched: 1250
+2026-01-05 19:34:32,071 | INFO | Promoter failures: 100
+2026-01-05 19:34:32,071 | INFO | STEP 7 done in 1854.86s
+2026-01-05 19:34:32,071 | INFO | STEP 8 start
+2026-01-06 23:25:50,724 | INFO | Step 8 complete
+2026-01-06 23:25:50,724 | INFO | Evo2 scored: 1248
+2026-01-06 23:25:50,724 | INFO | Evo2 failures: 2
+2026-01-06 23:25:50,726 | INFO | STEP 8 done in 100278.64s
+2026-01-06 23:25:50,726 | INFO | STEP 9 start
+2026-01-06 23:25:50,853 | INFO | Final reports written (JSON, Markdown, PDF)
+2026-01-06 23:25:50,853 | INFO | STEP 9 done in 0.13s
+2026-01-06 23:25:50,853 | INFO | Pipeline complete

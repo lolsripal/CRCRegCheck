@@ -1,0 +1,8 @@
+##fileformat=VCFv4.2
+##reference=GRCh37
+##source=CRC_Test_LowRisk
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+6	122788250	rsLR1	A	G	.	PASS	.
+15	39580990	rsLR2	T	C	.	PASS	.
+9	74887980	rsLR3	A	G	.	PASS	.
+11	114594200	rsLR4	C	T	.	PASS	.
