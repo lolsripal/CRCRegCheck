@@ -2,7 +2,7 @@
 
 **Colorectal Cancer Regulatory Variant Screening Assistant**
 
-CRCRegCheck is an AI-powered, research-grade tool that screens personal genetic data for variants that fall within the promoter regions of colorectal cancer (CRC)–associated genes. It uses [NVIDIA's Evo2-40B](https://health.api.nvidia.com) foundation model for genomic language scoring to estimate the regulatory impact of each variant.
+CRCRegCheck is a computation tool that screens personal genetic data for variants that fall within the promoter regions of colorectal cancer (CRC)–associated genes. It uses [NVIDIA's Evo2-40B](https://health.api.nvidia.com) foundation model for genomic language scoring to estimate the regulatory impact of each variant.
 
 > ⚠️ **Non-diagnostic.** This tool is for educational and research use only. It does not diagnose disease or assess cancer risk.
 
