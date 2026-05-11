@@ -11,11 +11,6 @@ Computational framework for screening personal genetic data against promoter reg
 - Develop a computational pipeline for **noncoding regulatory variant prioritisation** in CRC.
 - Map user-supplied variants to curated **promoter windows (TSS ± 1,024 bp)** of ~1,250 CRC-associated genes.
 - Score regulatory impact using **Evo2-derived delta scores** : the difference in sequence probability between reference and alternate alleles.
-- Provide interpretable measures:
-  - *Promoter hit detection* (which variants land in CRC gene promoters)
-  - *Regulatory disruption scoring* (how much the alternate allele perturbs the sequence)
-  - *Pathway enrichment* (Wnt, p53, cell cycle enrichment in high-impact genes)
-  - *TF binding overlap* (whether disrupted positions coincide with known TF motifs)
 - Output: a unified **variant impact report** with top findings, limitations, and suggested next steps.
 
 
