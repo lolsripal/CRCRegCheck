@@ -6,14 +6,6 @@
 Computational framework for screening personal genetic data against promoter regions of colorectal cancer (CRC)–associated genes, scored using the **Evo2-40B** DNA foundation model to estimate regulatory variant impact.
 
 
-## 🚀 Project Objective
-
-- Develop a computational pipeline for **noncoding regulatory variant prioritisation** in CRC.
-- Map user-supplied variants to curated **promoter windows (TSS ± 1,024 bp)** of ~1,250 CRC-associated genes.
-- Score regulatory impact using **Evo2-derived delta scores** : the difference in sequence probability between reference and alternate alleles.
-- Output: a unified **variant impact report** with top findings, limitations, and suggested next steps.
-
-
 ## ⚡ Installation
 
 ```bash
