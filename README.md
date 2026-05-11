@@ -10,7 +10,7 @@ Computational framework for screening personal genetic data against promoter reg
 
 - Develop a computational pipeline for **noncoding regulatory variant prioritisation** in CRC.
 - Map user-supplied variants to curated **promoter windows (TSS ± 1,024 bp)** of ~1,250 CRC-associated genes.
-- Score regulatory impact using **Evo2-derived delta scores** — the difference in sequence probability between reference and alternate alleles.
+- Score regulatory impact using **Evo2-derived delta scores** : the difference in sequence probability between reference and alternate alleles.
 - Provide interpretable measures:
   - *Promoter hit detection* (which variants land in CRC gene promoters)
   - *Regulatory disruption scoring* (how much the alternate allele perturbs the sequence)
@@ -176,12 +176,6 @@ Outputs written to `chatbot_runs/` and surfaced in the Streamlit UI:
 
 Variants with **delta > 0.020** (empirical 75th percentile) are flagged as high-impact candidates for downstream validation (e.g. luciferase reporter assays, CRISPR perturbation).
 
-
-## 🔬 Background
-
-Colorectal cancer (CRC) is the third most common cancer globally (~2.2 million new cases in 2021). CRC is classified into four Consensus Molecular Subtypes (CMS1–4), and subtype-specific transcriptional programs are unlikely to be fully explained by coding mutations alone. Noncoding promoter variants that disrupt transcription factor binding can silently alter gene expression and contribute to tumour development in ways that coding-focused analyses miss.
-
-Existing methods for noncoding variant interpretation rely on sequence alignments or fixed annotations that miss context-dependent regulatory effects. CRCRegCheck instead uses **Evo2**, a large-scale DNA foundation model trained on multi-species genomic sequences, which encodes regulatory grammar directly from sequence — no alignment or curated annotations required.
 
 
 
