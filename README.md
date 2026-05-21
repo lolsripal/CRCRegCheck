@@ -9,7 +9,6 @@ Computational framework for screening personal genetic data against promoter reg
 ## ⚡ Installation
 
 ```bash
-git lfs install
 git clone https://github.com/lolsripal/CRCRegCheck.git
 cd CRCRegCheck/crc_chatbot_mvp
 pip install streamlit pandas numpy requests python-dotenv
