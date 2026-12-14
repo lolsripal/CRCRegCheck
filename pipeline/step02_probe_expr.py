@@ -24,6 +24,11 @@ def run(args, ctx, logger):
 
     expr = pd.concat(matrices, axis=1)
 
+    # QC: drop probes with missing values in any sample (no imputation).
+    # Non-tumour samples are removed downstream using the CRCSC tumour list (step 3/5).
+    n_probes_raw = int(expr.shape[0])
+    expr = expr.apply(pd.to_numeric, errors="coerce").dropna(axis=0, how="any")
+
     parquet_write(expr, ctx.step_dir(3) / "expression_probe.parquet")
 
     save_tsv(
@@ -34,7 +39,8 @@ def run(args, ctx, logger):
     write_json(
         ctx.step_dir(3) / "probe_qc.json",
         {
-            "n_probes": int(expr.shape[0]),
+            "n_probes_raw": n_probes_raw,
+            "n_probes_after_qc": int(expr.shape[0]),
             "n_samples": int(expr.shape[1]),
         }
     )

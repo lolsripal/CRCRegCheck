@@ -32,8 +32,8 @@ def build_user_report(impact_df):
         f"not a diagnosis."
     )
 
-    impact_df["abs_delta"] = impact_df["delta"].abs()
-    top = impact_df.sort_values("abs_delta", ascending=False).head(5)
+    # Higher delta = ALT makes the promoter less plausible to the model (manuscript Eq 2)
+    top = impact_df.sort_values("delta", ascending=False).head(5)
 
     report["top_findings"] = [
         f"Variant {row['variant_id']} maps to the promoter region of {row['gene_symbol']}."

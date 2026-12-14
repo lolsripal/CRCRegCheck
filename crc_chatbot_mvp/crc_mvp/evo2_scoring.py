@@ -1,32 +1,29 @@
-import os
-import requests
-import numpy as np
+"""Thin wrapper over the repository's single Evo2 scoring implementation (pipeline/scoring.py).
 
-def score_sequence(seq, evo2_base_url, api_key_env):
-    api_key = os.environ.get(api_key_env)
-    if not api_key:
-        raise RuntimeError(f"Missing API key env var: {api_key_env}")
+score_sequence returns f(S), the mean per-token natural-log probability (manuscript Eq 1).
+"""
 
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"
-    }
+import sys
+from pathlib import Path
 
-    payload = {
-        "sequence": seq,
-        "num_tokens": 128,
-        "top_k": 1,
-        "enable_sampled_probs": True
-    }
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
-    url = evo2_base_url.rstrip("/") + "/generate"
-    r = requests.post(url, headers=headers, json=payload, timeout=120)
-    r.raise_for_status()
+from pipeline.scoring import (  # noqa: E402
+    Evo2Client,
+    RefMismatch,
+    apply_variant,
+    delta_score,
+    is_length_changing,
+    variant_type,
+)
 
-    j = r.json()
-    probs = j.get("sampled_probs")
-    if not probs:
-        raise ValueError("No sampled_probs returned")
+__all__ = ["score_sequence", "Evo2Client", "RefMismatch", "apply_variant",
+           "delta_score", "is_length_changing", "variant_type"]
 
-    arr = np.asarray(probs, dtype=float)
-    return float(arr.mean())
+
+def score_sequence(seq, evo2_base_url, api_key_env, log_dir=None):
+    client = Evo2Client(base_url=evo2_base_url, api_key_env=api_key_env,
+                        log_dir=Path(log_dir) if log_dir else None)
+    return client.score(seq)

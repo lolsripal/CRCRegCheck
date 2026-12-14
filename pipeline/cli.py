@@ -34,8 +34,16 @@ def main():
     p.add_argument("--outdir", required=True)
     p.add_argument("--n_up", type=int, default=200)
     p.add_argument("--n_down", type=int, default=200)
-    p.add_argument("--promoter_window", type=int, default=1024)
-    p.add_argument("--evo2_base_url", required=True)
+    p.add_argument("--fdr", type=float, default=0.05,
+                   help="BH FDR threshold for candidate-gene selection")
+    p.add_argument("--promoter_window", type=int, default=1024,
+                   help="half-window in bp; promoter = 2*N bp centred on the TSS")
+    p.add_argument("--ensembl_server", default="https://grch37.rest.ensembl.org",
+                   help="Ensembl REST server (GRCh37/hg19)")
+    p.add_argument("--cms_labels", default=None,
+                   help="CRCSC cms_labels_public_all.txt (Synapse syn4978511)")
+    p.add_argument("--cms_column", default="CMS_final_network_plus_RFclassifier_in_nonconsensus_samples")
+    p.add_argument("--evo2_base_url", default="https://health.api.nvidia.com/v1/biology/arc/evo2-40b")
     p.add_argument("--api_key_env", default="NVIDIA_API_KEY")
 
     p.add_argument("--resume", action="store_true")

@@ -34,7 +34,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run_dir", required=True)
     ap.add_argument("--out_pack_dir", required=True)
-    ap.add_argument("--promoter_window", default="TSS±1024bp")  # stored for metadata
+    ap.add_argument("--promoter_window", default="TSS-1024..TSS+1023 (2048 bp)")  # stored for metadata
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
@@ -65,7 +65,7 @@ def main():
 
     de_tables = {}
     for f in sorted(de_dir.glob("DE_*.tsv.gz")):
-        subtype = f.stem.replace("DE_", "")
+        subtype = f.name.replace("DE_", "").replace(".tsv.gz", "")
         df = pd.read_csv(f, sep="\t")
         de_tables[subtype] = df
 
@@ -130,7 +130,8 @@ def main():
 
         seq_id = sha1_text(seq)
 
-        strand = 1
+        # Strand is recorded by pipeline step 7; older runs did not record it.
+        strand = ""
         if "strand" in promoter_df.columns and pd.notna(r.get("strand", None)):
             strand = int(r["strand"])
 
@@ -146,6 +147,7 @@ def main():
             "end": int(r["end"]),
             "strand": strand,
             "promoter_window": args.promoter_window,
+            "assembly": str(r["assembly"]) if "assembly" in promoter_df.columns else "",
             "ref_seq_id": seq_id
         })
 

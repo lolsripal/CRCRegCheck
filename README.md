@@ -1,7 +1,8 @@
 # CRCRegCheck
 
 [![PyPI version](https://img.shields.io/badge/version-0.1.0-blue)](https://github.com/lolsripal/CRCRegCheck)
-[![Python versions](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/lolsripal/CRCRegCheck)
+[![Python](https://img.shields.io/badge/python-3.12-blue)](https://github.com/lolsripal/CRCRegCheck)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Computational framework for screening personal genetic data against promoter regions of colorectal cancer (CRC)–associated genes, scored using the **Evo2-40B** DNA foundation model to estimate regulatory variant impact.
 
@@ -10,15 +11,21 @@ Computational framework for screening personal genetic data against promoter reg
 
 ```bash
 git clone https://github.com/lolsripal/CRCRegCheck.git
-cd CRCRegCheck/crc_chatbot_mvp
-pip install streamlit pandas numpy requests python-dotenv
+cd CRCRegCheck
+conda env create -f environment.yml && conda activate crcregcheck   # Python 3.12.2
+# or, with an existing Python 3.12: pip install -r requirements.txt
 ```
 
-Set your NVIDIA API key:
+Pinned versions: pandas 2.3.2, NumPy 2.2.3, SciPy 1.16.2 and statsmodels 0.14.6.
+statsmodels 0.14.2 cannot import `statsmodels.api` with SciPy 1.16.2; see `requirements.txt`.
+
+Set your NVIDIA API key. `.env` is git-ignored, so never commit it:
 
 ```bash
-echo "NVIDIA_API_KEY=nvapi-..." > .env
+echo "NVIDIA_API_KEY=<your key>" > .env
 ```
+
+Run the tests with `pytest tests/`. They use synthetic data and make no API calls.
 
 > **Note:** This repository uses Git LFS for large dataset files (`.parquet`, `.gz`). Install Git LFS before cloning.
 
@@ -42,20 +49,24 @@ User Input (VCF / 23andMe / paste)
              │  mapped_df  [+ gene_symbol, promoter_start, strand]
              ▼
   ┌──────────────────────────┐
-  │   Evo2 Sequence Scorer   │  REF and ALT sequences → NVIDIA API
+  │   Evo2 Sequence Scorer   │  REF and ALT sequences → NVIDIA API (teacher-forced ln p)
   └──────────┬───────────────┘
-             │  impact_df  [delta = score_alt - score_ref]
+             │  impact_df  [delta = f(ref) − f(alt)]
              ▼
   ┌──────────────────┐
   │   Report Builder │  summary / top findings / limitations / next steps
   └──────────────────┘
 ```
 
-A **delta score** reflects the magnitude of sequence-level disruption introduced by a variant. A higher delta score indicates the alternate allele makes the promoter look less plausible to the model — a proxy for disruption of transcription factor binding or regulatory grammar.
+A **delta score** reflects the magnitude of sequence-level disruption introduced by a variant. For a sequence S, `f(S)` is the mean per-token natural-log probability that Evo2-40B assigns to each base given the preceding bases (teacher forcing; nothing is generated). The delta score is `Δ = f(S_ref) − f(S_alt)`. A higher delta score indicates the alternate allele makes the promoter look less plausible to the model — a proxy for disruption of transcription factor binding or regulatory grammar. Indels change the window length, so their deltas are not directly comparable to SNV deltas.
+
+The single implementation is in [`pipeline/scoring.py`](pipeline/scoring.py). It is used by the pipeline, the analysis scripts and the app.
 
 
 
 ## 📊 Key Insights
+
+> Values as reported in the manuscript. The analysis that produced them is not yet reproducible from this repository; see [Reproducibility status](#-reproducibility-status).
 
 - **287 high-impact variants** identified across **198 CRC-associated genes** (delta > 0.020; top 25%).
 - Promoter variants show significantly higher delta scores than non-promoter variants (median = 0.015 vs. 0.002; Wilcoxon p < 1×10⁻⁵).
@@ -73,7 +84,7 @@ All reference data are pre-built under `crc_knowledge_pack/`:
 | File | Description |
 |---|---|
 | `crc_gene_catalog.tsv` | 1,350 CRC-associated genes with evidence tier, best logFC, best FDR, and CRC subtypes |
-| `promoter_index.tsv` | Genomic intervals (TSS ± 1,024 bp) for 1,250 genes — chrom, start, end, strand, SHA1 ref ID |
+| `promoter_index.tsv` | Genomic intervals for 1,250 genes — chrom, start, end, strand, SHA1 ref ID (built from the archived run: GRCh38, 2,049 bp windows, strand not recorded) |
 | `promoter_fastas/*.fa` | Reference promoter sequences keyed by SHA1 content hash |
 | `build_meta.json` | Build provenance: source run directory, gene and promoter counts |
 
@@ -85,7 +96,7 @@ All reference data are pre-built under `crc_knowledge_pack/`:
 | `moderate` | FDR < 0.05 and \|logFC\| ≥ 0.5 |
 | `weak` | All other genes in the signature union |
 
-Gene catalog derived from differential expression analysis of **566 primary CRC tumours** (GEO: GSE39582) across CMS1–4 molecular subtypes using the limma framework. Promoter sequences extracted from **GRCh37/hg19** via the Ensembl REST API.
+The bundled pack was built from the archived run `runs/RUN_20260105_190148`. That run used GSE39582 with the Marisa C1–C6 subtypes and GRCh38 promoters; see its [PROVENANCE.md](runs/RUN_20260105_190148/PROVENANCE.md). The current pipeline uses CMS1–4 labels from the CRC Subtyping Consortium, tumour samples only, limma-style empirical Bayes and **GRCh37/hg19** promoters from the Ensembl REST API. Rebuild the pack from a new pipeline run to get the manuscript's settings.
 
 
 ## 🖥️ Usage
@@ -156,11 +167,30 @@ Outputs written to `chatbot_runs/` and surfaced in the Streamlit UI:
 |---|---|
 | **Results Summary** | Overall variant count and plain-English interpretation |
 | **Top Findings** | Up to 5 highest-delta variants with gene names |
-| **Variant Impact Table** | Full per-variant table: `variant_id`, `chrom`, `pos`, `ref`, `alt`, `gene_symbol`, `ref_score`, `alt_score`, `delta` |
+| **Variant Impact Table** | Full per-variant table: `variant_id`, `chrom`, `pos`, `ref`, `alt`, `gene_symbol`, `ref_score`, `alt_score`, `delta`, `variant_type`, `length_changing` |
 | **Limitations** | Clear non-diagnostic disclaimer |
 | **Technical Trace** | Step-by-step execution log (parse → map → score → report) |
 
-Variants with **delta > 0.020** (empirical 75th percentile) are flagged as high-impact candidates for downstream validation (e.g. luciferase reporter assays, CRISPR perturbation).
+The manuscript flags variants with **delta > 0.020** (the 75th percentile of promoter-variant deltas) as high-impact candidates for downstream validation, e.g. luciferase reporter assays or CRISPR perturbation. `analysis/05_statistics.py` recomputes this threshold from the scored data.
+
+
+## 🔬 Reproducing the manuscript analysis
+
+- `python -m pipeline ...` covers GEO GSE39582, CMS differential expression, the candidate gene set, GRCh37 promoters (2,048 bp, TSS ± 1,024) and Evo2 promoter scoring.
+- `analysis/01`–`07` cover the variant set (TCGA COAD/READ, PCAWG), REF/ALT scoring, null controls (AF-matched random variants and uShuffle dinucleotide shuffles), statistics (Wilcoxon, r_rb, Hodges–Lehmann, BCa bootstrap, gene-block permutation, BH), benchmarks (CADD v1.7, DeepSEA, phastCons), window sensitivity and reproducibility. All use seed 42.
+
+See [analysis/README.md](analysis/README.md) for the required input files, the run order and which steps call the paid API. Example API request and response: [docs/evo2_api_example/](docs/evo2_api_example/).
+
+
+## 🧾 Reproducibility status
+
+- The only run in this repository, `runs/RUN_20260105_190148`, was produced by an earlier version of the code. That version scored reference promoters only, in Evo2 generation mode, on GRCh38 windows of 2,049 bp. See its [PROVENANCE.md](runs/RUN_20260105_190148/PROVENANCE.md).
+- The scoring code and the analysis scripts now implement the manuscript's Methods, but they have **not yet been re-run**. This repository therefore contains no outputs for the variant-level results reported in the manuscript.
+
+
+## 📄 License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Sripal Vajinepalli.
 
 
 

@@ -42,7 +42,8 @@ def map_variants_to_promoters(variants_df, promoter_index_path):
                     "gene_symbol": p["gene_symbol"],
                     "promoter_start": int(p["start"]),
                     "promoter_end": int(p["end"]),
-                    "strand": p["strand"]
+                    "strand": p["strand"],
+                    "ref_seq_id": p["ref_seq_id"],
                 })
 
     return pd.DataFrame(hits)

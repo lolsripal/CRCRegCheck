@@ -13,4 +13,6 @@ STEP_DIRS = {
     11: "11_evo2_scores",
 }
 
-SUBTYPES = ["C1", "C2", "C3", "C4", "C5", "C6", "N_A"]
+# Consensus Molecular Subtypes (Guinney et al. 2015). Labels for GSE39582 samples
+# come from the CRC Subtyping Consortium file cms_labels_public_all.txt (Synapse syn4978511).
+SUBTYPES = ["CMS1", "CMS2", "CMS3", "CMS4"]

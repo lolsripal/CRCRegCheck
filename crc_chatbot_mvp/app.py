@@ -65,7 +65,7 @@ st.markdown("""
 st.sidebar.header("🛠 Controls")
 st.sidebar.markdown("Upload genetic data or paste variants to begin screening.")
 
-knowledge_pack_dir = Path("crc_knowledge_pack")
+knowledge_pack_dir = Path(__file__).resolve().parents[1] / "crc_knowledge_pack"
 evo2_base_url = "https://health.api.nvidia.com/v1/biology/arc/evo2-40b"
 api_key_env = "NVIDIA_API_KEY"
 

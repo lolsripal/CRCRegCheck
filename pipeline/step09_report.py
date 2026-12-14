@@ -19,7 +19,7 @@ def run(args, ctx, logger):
     de_counts = {}
     for f in ctx.step_dir(6).glob("DE_*.tsv.gz"):
         df = pd.read_csv(f, sep="\t")
-        de_counts[f.stem.replace("DE_", "")] = int((df["qval"] < 0.05).sum())
+        de_counts[f.name.replace("DE_", "").replace(".tsv.gz", "")] = int((df["qval"] < 0.05).sum())
 
     prom_path = ctx.step_dir(8) / "promoters.tsv"
     n_promoters = int(pd.read_csv(prom_path, sep="\t").shape[0]) if prom_path.exists() and prom_path.stat().st_size > 0 else 0
